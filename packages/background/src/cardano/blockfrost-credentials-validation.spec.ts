@@ -32,6 +32,26 @@ describe("blockfrost credentials validation", () => {
     await expect(
       validateBlockfrostProjectId("valid-key", "preprod")
     ).resolves.toEqual({ ok: true });
+
+    // Only /genesis has the network magic
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0/genesis",
+      { headers: { project_id: "valid-key" } }
+    );
+  });
+
+  it("validateBlockfrostProjectId rejects an invalid key", async () => {
+    globalThis.fetch = jest
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 401 })) as any;
+
+    await expect(
+      validateBlockfrostProjectId("invalid-key", "preprod")
+    ).resolves.toEqual({
+      ok: false,
+      reason: "invalid_key",
+      requiresConfirmation: false,
+    });
   });
 
   it("validateBlockfrostProjectId treats unreachable as confirmation flow", async () => {
@@ -58,7 +78,7 @@ describe("blockfrost credentials validation", () => {
     ).resolves.toEqual({
       ok: false,
       reason: "network_mismatch",
-      requiresConfirmation: true,
+      requiresConfirmation: false,
     });
   });
 });

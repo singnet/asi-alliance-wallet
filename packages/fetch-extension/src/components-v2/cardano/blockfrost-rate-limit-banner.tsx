@@ -54,7 +54,7 @@ export const CardanoBlockfrostRateLimitBanner: React.FC<{
               style={ctaButtonStyle}
               onClick={() => navigate("/setting/cardano/blockfrost-api")}
             >
-              Enter Blockfrost API key
+              Enter Demeter API key
             </button>
           ) : null}
         </div>

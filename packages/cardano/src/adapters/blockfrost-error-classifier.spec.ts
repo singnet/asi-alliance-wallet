@@ -1,3 +1,5 @@
+import { BlockfrostError } from "@cardano-sdk/cardano-services-client";
+import { ProviderError, ProviderFailure } from "@cardano-sdk/core";
 import {
   isBlockfrostRateLimitError,
   isBlockfrostRateLimitHttpStatus,
@@ -43,5 +45,21 @@ describe("blockfrost-error-classifier", () => {
     expect(isBlockfrostRateLimitError(new Error("network timeout"))).toBe(
       false
     );
+  });
+
+  it("finds the status of an error that an SDK provider wrapped", () => {
+    const wrap = (status: number, body: string) =>
+      new ProviderError(
+        ProviderFailure.ServerUnavailable,
+        new BlockfrostError(status, body),
+        body
+      );
+
+    // Demeter sends no body with a 429
+    expect(isBlockfrostRateLimitError(wrap(429, ""))).toBe(true);
+    expect(isBlockfrostRateLimitError(wrap(402, "Usage is over limit."))).toBe(
+      true
+    );
+    expect(isBlockfrostRateLimitError(wrap(503, ""))).toBe(false);
   });
 });

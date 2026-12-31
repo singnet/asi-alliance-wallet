@@ -115,6 +115,17 @@ const cacheAssignment: Record<CacheName, { count: number; size: number }> = {
   },
 };
 
+/**
+ * Demeter's free plan allows 300 requests a minute. A full burst plus a minute
+ * of refills is 280.
+ */
+export const BLOCKFROST_RATE_LIMITS = {
+  reservoir: 100,
+  reservoirIncreaseAmount: 3,
+  reservoirIncreaseInterval: 1000,
+  reservoirIncreaseMaximum: 100,
+};
+
 export const createBlockfrostProviders = ({
   blockfrostConfig,
   cardanoStakingEnabled = false,
@@ -123,13 +134,7 @@ export const createBlockfrostProviders = ({
   chainName,
 }: ProvidersConfig): WalletProvidersDependencies => {
   const rateLimiter: RateLimiter =
-    blockfrostConfig.rateLimiter ||
-    new Bottleneck({
-      reservoir: 500,
-      reservoirIncreaseAmount: 100,
-      reservoirIncreaseInterval: 1000,
-      reservoirIncreaseMaximum: 500,
-    });
+    blockfrostConfig.rateLimiter || new Bottleneck(BLOCKFROST_RATE_LIMITS);
 
   const blockfrostClientConfig: BlockfrostClientConfig = {
     projectId: blockfrostConfig.projectId,

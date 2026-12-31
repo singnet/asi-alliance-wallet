@@ -69,5 +69,11 @@ export function isBlockfrostRateLimitError(error: unknown): boolean {
     return true;
   }
 
-  return collectErrorStrings(error).some(isBlockfrostRateLimitMessage);
+  if (collectErrorStrings(error).some(isBlockfrostRateLimitMessage)) {
+    return true;
+  }
+
+  // The SDK's providers wrap the client's error, which has the HTTP status
+  const innerError = (error as { innerError?: unknown })?.innerError;
+  return innerError != null && isBlockfrostRateLimitError(innerError);
 }

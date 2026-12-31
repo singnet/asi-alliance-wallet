@@ -29,7 +29,7 @@ import {
 import style from "./style.module.scss";
 
 const PROJECT_ID_REQUIRED_ERROR =
-  "Enter a Blockfrost project ID before enabling your custom key.";
+  "Enter a Demeter API key before enabling your custom key.";
 
 function buildEmptyCredentials(
   targetNetwork: CardanoNetwork,
@@ -104,7 +104,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
         setProjectIdError(undefined);
       }
     } catch {
-      setStatusMessage("Could not load Blockfrost settings.");
+      setStatusMessage("Could not load Demeter settings.");
     } finally {
       setIsLoading(false);
     }
@@ -137,7 +137,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
           const confirmed = await confirm.confirm({
             title: "Save without online verification?",
             paragraph:
-              "We could not verify this Blockfrost project ID online. Save it anyway only if you trust this key.",
+              "We could not verify this Demeter API key online. Save it anyway only if you trust this key.",
           });
           if (confirmed) {
             await persistCredentials(nextUseCustomKey, nextProjectId, true);
@@ -180,14 +180,14 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
         type: "success",
         placement: "top-center",
         duration: 3,
-        content: "Blockfrost settings saved",
+        content: "Demeter settings saved",
         canDelete: true,
         transition: { duration: 0.25 },
       });
       try {
         await loadCredentials();
       } catch {
-        setStatusMessage("Could not load Blockfrost settings.");
+        setStatusMessage("Could not load Demeter settings.");
       }
     } catch (error) {
       setStatusMessage(mapBlockfrostCredentialsErrorMessage(error));
@@ -221,7 +221,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
       try {
         await loadCredentials();
       } catch {
-        setStatusMessage("Could not load Blockfrost settings.");
+        setStatusMessage("Could not load Demeter settings.");
       }
     } catch (error) {
       setUseCustomKey(lastPersistedUseCustomKey);
@@ -237,9 +237,9 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
     }
 
     const confirmed = await confirm.confirm({
-      title: "Remove custom Blockfrost key?",
+      title: "Remove custom Demeter key?",
       paragraph:
-        "This removes your saved project ID for this network. The wallet will use the built-in key when available.",
+        "This removes your saved API key for this network. The wallet will use the built-in key when available.",
     });
     if (!confirmed) {
       return;
@@ -263,14 +263,14 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
         type: "success",
         placement: "top-center",
         duration: 3,
-        content: "Custom Blockfrost key removed",
+        content: "Custom Demeter key removed",
         canDelete: true,
         transition: { duration: 0.25 },
       });
       try {
         await loadCredentials();
       } catch {
-        setStatusMessage("Could not load Blockfrost settings.");
+        setStatusMessage("Could not load Demeter settings.");
       }
     } catch (error) {
       setStatusMessage(mapBlockfrostCredentialsErrorMessage(error));
@@ -285,7 +285,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
     showBottomMenu: false as const,
     showChainName: true as const,
     canChangeChainInfo: false as const,
-    alternativeTitle: "Blockfrost API",
+    alternativeTitle: "Demeter API",
     onBackButton: () => navigate(-1),
   };
 
@@ -295,7 +295,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
         <div className={style["page"]}>
           <Card
             heading="Cardano network required"
-            subheading="Switch to a Cardano network to manage Blockfrost API settings."
+            subheading="Switch to a Cardano network to manage Demeter API settings."
             style={{ marginBottom: "12px" }}
           />
         </div>
@@ -307,9 +307,8 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
     <HeaderLayout {...headerLayoutProps}>
       <div className={style["page"]}>
         <p className={style["intro"]}>
-          Cardano uses Blockfrost for balances, history, and sending. You can
-          use the built-in key or your own project ID when the shared limit is
-          reached.
+          Cardano uses Demeter for balances, history, and sending. You can use
+          the built-in key or your own API key when the shared limit is reached.
         </p>
 
         {isLoading ? (
@@ -317,7 +316,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
         ) : !isUnlocked ? (
           <Card
             heading="Wallet locked"
-            subheading="Unlock your wallet to view or change your Blockfrost API key."
+            subheading="Unlock your wallet to view or change your Demeter API key."
             style={{ marginBottom: "12px" }}
           />
         ) : (
@@ -333,12 +332,12 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
             {savedButDisabled ? (
               <p className={style["notice"]}>
                 A custom key is saved for this network but is not currently
-                used. Turn on &quot;Use my Blockfrost key&quot; to activate it.
+                used. Turn on &quot;Use my Demeter key&quot; to activate it.
               </p>
             ) : null}
 
             <label className={style["label"]} htmlFor="blockfrost-project-id">
-              Blockfrost project ID
+              Demeter API key
             </label>
             <Input
               id="blockfrost-project-id"
@@ -350,18 +349,15 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
                 setProjectIdError(undefined);
                 setProjectId(event.target.value);
               }}
-              placeholder="Enter your Blockfrost project ID"
+              placeholder="Enter your Demeter API key"
               disabled={isSaving}
             />
 
             <div className={style["toggleRow"]}>
               <div>
-                <div className={style["toggleTitle"]}>
-                  Use my Blockfrost key
-                </div>
+                <div className={style["toggleTitle"]}>Use my Demeter key</div>
                 <div className={style["toggleHint"]}>
-                  When enabled, requests for {network} use your saved project
-                  ID.
+                  When enabled, requests for {network} use your saved API key.
                 </div>
               </div>
               <ToggleSwitchButton
@@ -394,7 +390,7 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
           className={style["helpLink"]}
           onClick={() => setIsHelpOpen(true)}
         >
-          How do I get a Blockfrost API key?
+          How do I get a Demeter API key?
         </button>
 
         {statusMessage ? (
@@ -404,20 +400,20 @@ export const CardanoBlockfrostApiPage: React.FC = observer(() => {
 
       <Modal isOpen={isHelpOpen} toggle={() => setIsHelpOpen(false)} centered>
         <ModalHeader toggle={() => setIsHelpOpen(false)}>
-          Blockfrost API key
+          Demeter API key
         </ModalHeader>
         <ModalBody>
           <p>
-            Create a free project at{" "}
+            Sign in at{" "}
             <a
-              href="https://blockfrost.io"
+              href="https://console.demeter.run"
               target="_blank"
               rel="noopener noreferrer"
             >
-              blockfrost.io
+              console.demeter.run
             </a>
-            , then copy the project ID for the matching Cardano network (
-            {network}).
+            , create a Blockfrost port for the matching Cardano network (
+            {network}), then copy its API key.
           </p>
           <p>
             Your key is stored encrypted in this wallet. Only a masked version

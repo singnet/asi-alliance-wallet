@@ -242,7 +242,7 @@ describe("blockfrost credentials ops", () => {
       .mockResolvedValueOnce({ ok: true })
       .mockResolvedValueOnce({
         ok: false,
-        reason: "network_mismatch",
+        reason: "unreachable",
         requiresConfirmation: true,
       });
 
@@ -328,11 +328,11 @@ describe("blockfrost credentials ops", () => {
     });
   });
 
-  it("requires confirmation when validation reports network mismatch", async () => {
+  it("refuses a key for another network, even with allowUnverifiedSave", async () => {
     jest.spyOn(validation, "validateBlockfrostProjectId").mockResolvedValue({
       ok: false,
       reason: "network_mismatch",
-      requiresConfirmation: true,
+      requiresConfirmation: false,
     });
 
     await expect(
@@ -342,10 +342,11 @@ describe("blockfrost credentials ops", () => {
           "cardano-preprod",
           "preprod",
           true,
-          "mismatch-key"
+          "mismatch-key",
+          true
         ),
         { isLocked: false, password }
       )
-    ).rejects.toThrow("blockfrost_credentials_requires_confirmation");
+    ).rejects.toThrow("blockfrost_validation_network_mismatch");
   });
 });

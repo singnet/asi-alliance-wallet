@@ -88,14 +88,14 @@ describe("CardanoWalletManager blockfrostConfig injection", () => {
       mnemonicWords,
       network: "preprod",
       blockfrostConfig: {
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "custom-project-id",
       },
     });
 
     expect(createFullWalletSpy).toHaveBeenCalledWith(
       {
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "custom-project-id",
       },
       expect.anything(),
@@ -118,7 +118,7 @@ describe("CardanoWalletManager blockfrostConfig injection", () => {
       mnemonicWords,
       network: "preprod",
       blockfrostConfig: {
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "   ",
       },
     });
@@ -146,7 +146,7 @@ describe("CardanoWalletManager blockfrostConfig injection", () => {
 
     expect(createFullWalletSpy).toHaveBeenCalledWith(
       {
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "builtin-preprod-key",
       },
       expect.anything(),

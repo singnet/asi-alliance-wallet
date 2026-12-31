@@ -58,6 +58,18 @@ npm install --global yarn lerna
 yarn && yarn build:libs
 ```
 
+### Set the Cardano API keys
+
+The Cardano features read the network through [Demeter](https://demeter.run/docs/blockfrost), which serves the Blockfrost API. In the [Demeter console](https://console.demeter.run), create a Blockfrost port for each network you need. Set the API key of each port before you build:
+
+```bash
+export BLOCKFROST_PROJECT_ID_MAINNET=<key>
+export BLOCKFROST_PROJECT_ID_PREPROD=<key>
+export BLOCKFROST_PROJECT_ID_PREVIEW=<key>
+```
+
+To use another server with the same API, such as your own [Dolos](https://docs.txpipe.io/dolos), also set its address in `BLOCKFROST_URL_MAINNET`, `BLOCKFROST_URL_PREPROD` or `BLOCKFROST_URL_PREVIEW`.
+
 ## <a name="dev"></a>Development
 
 You can boot up a dev server that constantly watches for file changes in all the packages and rebuilds the changed package accordingly.

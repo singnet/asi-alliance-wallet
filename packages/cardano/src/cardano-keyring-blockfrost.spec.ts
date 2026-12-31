@@ -75,7 +75,7 @@ describe("CardanoKeyRing blockfrost resolver", () => {
 
   it("restore passes resolver result into CardanoWalletManager.create", async () => {
     const resolver = jest.fn(async () => ({
-      baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+      baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
       projectId: "custom-key",
     }));
     const keyRing = new CardanoKeyRing();
@@ -95,7 +95,7 @@ describe("CardanoKeyRing blockfrost resolver", () => {
       expect.objectContaining({
         network: "preprod",
         blockfrostConfig: {
-          baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+          baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
           projectId: "custom-key",
         },
       })
@@ -106,11 +106,11 @@ describe("CardanoKeyRing blockfrost resolver", () => {
     const resolver = jest
       .fn()
       .mockResolvedValueOnce({
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "preprod-key",
       })
       .mockResolvedValueOnce({
-        baseUrl: "https://cardano-mainnet.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-mainnet.blockfrost-m1.dmtr.host/api/v0",
         projectId: "mainnet-key",
       });
     const keyRing = new CardanoKeyRing();
@@ -134,7 +134,7 @@ describe("CardanoKeyRing blockfrost resolver", () => {
       expect.objectContaining({
         network: "mainnet",
         blockfrostConfig: {
-          baseUrl: "https://cardano-mainnet.blockfrost.io/api/v0",
+          baseUrl: "https://cardano-mainnet.blockfrost-m1.dmtr.host/api/v0",
           projectId: "mainnet-key",
         },
       })
@@ -189,7 +189,7 @@ describe("CardanoKeyRing blockfrost resolver", () => {
         throw new Error("secret-project-id-should-not-leak");
       }
       return {
-        baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+        baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
         projectId: "preprod-key",
       };
     });
@@ -235,7 +235,7 @@ describe("CardanoKeyRing blockfrost resolver", () => {
 
   it("manager create failure rethrows sanitized error and preserves prior state", async () => {
     const resolver = jest.fn(async (network: string) => ({
-      baseUrl: `https://${network}.blockfrost.io/api/v0`,
+      baseUrl: `https://${network}.blockfrost-m1.dmtr.host/api/v0`,
       projectId: `${network}-key`,
     }));
     const keyRing = new CardanoKeyRing();

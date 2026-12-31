@@ -23,27 +23,27 @@ export function mapBlockfrostCredentialsErrorMessage(error: unknown): string {
 
   switch (message) {
     case "cardano_wallet_locked":
-      return "Unlock your wallet to change Blockfrost settings.";
+      return "Unlock your wallet to change Demeter settings.";
     case "blockfrost_credentials_unavailable":
-      return "Blockfrost credentials storage is unavailable.";
+      return "Demeter key storage is unavailable.";
     case "cardano_network_mismatch":
       return "Selected network does not match the current chain.";
     case "blockfrost_invalid_project_id":
     case "blockfrost_missing_project_id":
-      return "Enter a valid Blockfrost project ID.";
+      return "Enter a valid Demeter API key.";
     case "blockfrost_credentials_requires_confirmation":
       return "Could not verify this key online. You can save it anyway.";
     case "blockfrost_validation_invalid_key":
-      return "Blockfrost rejected this project ID.";
+      return "Demeter rejected this API key.";
     case "blockfrost_validation_network_mismatch":
-      return "This project ID does not match the selected Cardano network.";
+      return "This API key does not match the selected Cardano network.";
     case "blockfrost_validation_unreachable":
-      return "Could not reach Blockfrost to verify this key.";
+      return "Could not reach Demeter to verify this key.";
     default:
       if (message.startsWith("blockfrost_validation_")) {
-        return "Could not save Blockfrost settings. Check the project ID and try again.";
+        return "Could not save Demeter settings. Check the API key and try again.";
       }
-      return "Could not save Blockfrost settings. Please try again.";
+      return "Could not save Demeter settings. Please try again.";
   }
 }
 
@@ -72,10 +72,10 @@ export function getBlockfrostLimitBannerMessage(
   presentation: BlockfrostLimitPresentation
 ): string {
   if (presentation.showUserKeyLimitWarning) {
-    return "Your Blockfrost API key has reached its usage limit. Try again later or use a different key.";
+    return "Your Demeter API key has reached its usage limit. Try again later or use a different key.";
   }
   if (presentation.showBuiltinLimitCta) {
-    return "The built-in Blockfrost API key has reached its usage limit. Add your own key to continue using Cardano features.";
+    return "The built-in Demeter API key has reached its usage limit. Add your own key to continue using Cardano features.";
   }
   return "";
 }

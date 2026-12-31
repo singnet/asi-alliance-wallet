@@ -24,12 +24,16 @@ export interface CardanoServicesConfigs {
   sanchonet: CardanoServicesConfig;
 }
 
+/**
+ * Blockfrost closes on January 31, 2027. Demeter serves the same API, so the
+ * Blockfrost client and names stay. Demeter doesn't offer Sanchonet.
+ */
 export function getBlockfrostConfigs(): NetworkConfigs {
   return {
     mainnet: {
       baseUrl:
         process.env["BLOCKFROST_URL_MAINNET"] ||
-        "https://cardano-mainnet.blockfrost.io/api/v0",
+        "https://cardano-mainnet.blockfrost-m1.dmtr.host/api/v0",
       projectId:
         process.env["BLOCKFROST_PROJECT_ID_MAINNET"] ||
         process.env["BLOCKFROST_API_KEY"] ||
@@ -38,7 +42,7 @@ export function getBlockfrostConfigs(): NetworkConfigs {
     preview: {
       baseUrl:
         process.env["BLOCKFROST_URL_PREVIEW"] ||
-        "https://cardano-preview.blockfrost.io/api/v0",
+        "https://cardano-preview.blockfrost-m1.dmtr.host/api/v0",
       projectId:
         process.env["BLOCKFROST_PROJECT_ID_PREVIEW"] ||
         process.env["BLOCKFROST_API_KEY"] ||
@@ -47,7 +51,7 @@ export function getBlockfrostConfigs(): NetworkConfigs {
     preprod: {
       baseUrl:
         process.env["BLOCKFROST_URL_PREPROD"] ||
-        "https://cardano-preprod.blockfrost.io/api/v0",
+        "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
       projectId:
         process.env["BLOCKFROST_PROJECT_ID_PREPROD"] ||
         process.env["BLOCKFROST_API_KEY"] ||

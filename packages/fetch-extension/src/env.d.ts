@@ -3,7 +3,7 @@ declare namespace NodeJS {
     /** node environment */
     NODE_ENV: "production" | "development" | undefined;
 
-    // Cardano Blockfrost API Keys
+    // Cardano API keys and addresses (Demeter's Blockfrost-compatible API)
     BLOCKFROST_API_KEY?: string;
     BLOCKFROST_PROJECT_ID_MAINNET?: string;
     BLOCKFROST_PROJECT_ID_PREVIEW?: string;

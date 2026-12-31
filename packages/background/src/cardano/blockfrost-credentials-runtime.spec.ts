@@ -56,7 +56,7 @@ describe("createBlockfrostConfigResolver", () => {
     );
 
     await expect(resolver!("preprod")).resolves.toEqual({
-      baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+      baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
       projectId: "builtin-preprod-key",
     });
   });
@@ -73,7 +73,7 @@ describe("createBlockfrostConfigResolver", () => {
 
     const resolver = createBlockfrostConfigResolver(store, password);
     await expect(resolver!("preprod")).resolves.toEqual({
-      baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+      baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
       projectId: "user-custom-key-12345",
     });
   });
@@ -90,7 +90,7 @@ describe("createBlockfrostConfigResolver", () => {
 
     const resolver = createBlockfrostConfigResolver(store, password);
     await expect(resolver!("preprod")).resolves.toEqual({
-      baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+      baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
       projectId: "builtin-preprod-key",
     });
   });

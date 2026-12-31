@@ -126,21 +126,21 @@ export {
 
 export const getBlockfrostConfigs = () => ({
   mainnet: {
-    baseUrl: "https://cardano-mainnet.blockfrost.io/api/v0",
+    baseUrl: "https://cardano-mainnet.blockfrost-m1.dmtr.host/api/v0",
     projectId:
       process.env["BLOCKFROST_PROJECT_ID_MAINNET"] ??
       process.env["BLOCKFROST_API_KEY"] ??
       "",
   },
   preview: {
-    baseUrl: "https://cardano-preview.blockfrost.io/api/v0",
+    baseUrl: "https://cardano-preview.blockfrost-m1.dmtr.host/api/v0",
     projectId:
       process.env["BLOCKFROST_PROJECT_ID_PREVIEW"] ??
       process.env["BLOCKFROST_API_KEY"] ??
       "",
   },
   preprod: {
-    baseUrl: "https://cardano-preprod.blockfrost.io/api/v0",
+    baseUrl: "https://cardano-preprod.blockfrost-m1.dmtr.host/api/v0",
     projectId:
       process.env["BLOCKFROST_PROJECT_ID_PREPROD"] ??
       process.env["BLOCKFROST_API_KEY"] ??

@@ -43,7 +43,8 @@ export async function validateBlockfrostProjectId(
   }
 
   try {
-    const response = await fetch(`${baseUrl}/network`, {
+    // The key decides which network answers, whatever the address says
+    const response = await fetch(`${baseUrl}/genesis`, {
       headers: {
         project_id: projectId,
       },
@@ -74,7 +75,7 @@ export async function validateBlockfrostProjectId(
       return {
         ok: false,
         reason: "network_mismatch",
-        requiresConfirmation: true,
+        requiresConfirmation: false,
       };
     }
 

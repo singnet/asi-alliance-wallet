@@ -144,7 +144,7 @@ export const SecurityPrivacyPage: FunctionComponent = () => {
             leftImageStyle={{ background: "transparent" }}
             style={{ padding: "18px" }}
             leftImage={require("@assets/svg/wireframe/manage-tokens.svg")}
-            heading="Blockfrost API"
+            heading="Demeter API"
             subheading="Use your own API key for Cardano"
             onClick={() => {
               navigate("/setting/cardano/blockfrost-api");

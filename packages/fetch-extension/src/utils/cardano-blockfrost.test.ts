@@ -32,17 +32,22 @@ describe("mapBlockfrostCredentialsErrorMessage", () => {
   it("maps known credential errors", () => {
     expect(
       mapBlockfrostCredentialsErrorMessage(new Error("cardano_wallet_locked"))
-    ).toBe("Unlock your wallet to change Blockfrost settings.");
+    ).toBe("Unlock your wallet to change Demeter settings.");
     expect(
       mapBlockfrostCredentialsErrorMessage(
         new Error("blockfrost_credentials_requires_confirmation")
       )
     ).toBe("Could not verify this key online. You can save it anyway.");
+    expect(
+      mapBlockfrostCredentialsErrorMessage(
+        new Error("blockfrost_validation_network_mismatch")
+      )
+    ).toBe("This API key does not match the selected Cardano network.");
   });
 
   it("falls back for unknown errors", () => {
     expect(mapBlockfrostCredentialsErrorMessage(new Error("unexpected"))).toBe(
-      "Could not save Blockfrost settings. Please try again."
+      "Could not save Demeter settings. Please try again."
     );
   });
 });
@@ -89,7 +94,7 @@ describe("getBlockfrostLimitBannerMessage", () => {
         showBuiltinLimitCta: true,
         showUserKeyLimitWarning: false,
       })
-    ).toContain("built-in Blockfrost API key");
+    ).toContain("built-in Demeter API key");
   });
 
   it("returns user key limit copy", () => {
@@ -99,6 +104,6 @@ describe("getBlockfrostLimitBannerMessage", () => {
         showBuiltinLimitCta: false,
         showUserKeyLimitWarning: true,
       })
-    ).toContain("Your Blockfrost API key");
+    ).toContain("Your Demeter API key");
   });
 });
